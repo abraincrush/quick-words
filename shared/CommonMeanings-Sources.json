@@ -1,0 +1,125 @@
+{
+  "reviewed_on": "2026-11-29",
+  "purpose": "少量经词典原站核对的常用阅读短义；优先于ECDICT自动裁剪结果；原ECDICT数据库保持不变。",
+  "format": "CommonMeanings.json为英文小写词键到简短中文义的映射，应用可直接加载。",
+  "method": "依据词典原站定义与形态说明，用简短中文概括。Cambridge直接访问返回403时使用web搜索返回的原站已索引词条内容；未借用第三方转录网站。",
+  "limits": "未声称每个词只有此义，也未进行具体句子语境消歧或全语料频率排序。仅校订发现明显不合适默认义的词及直接相关词形。",
+  "copyright_note": "只保存短义、原创核对说明与来源链接；未复制完整词典条目、例句或音频。ECDICT的MIT许可不适用于这些第三方词典原文。",
+  "entries": {
+    "arousal": {
+      "meaning": "唤醒；兴奋状态",
+      "sources": [
+        {
+          "publisher": "Collins COBUILD Advanced Learner’s Dictionary",
+          "url": "https://www.collinsdictionary.com/us/dictionary/english/arousal",
+          "sense": "非性专属义：受恐惧、压力、愤怒等影响而处于兴奋或高度警觉的状态。"
+        },
+        {
+          "publisher": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/arousal",
+          "sense": "生理激活状态，以及与情绪有关的兴奋状态。"
+        }
+      ],
+      "scope": "这里的兴奋是生理或心理激活，不等于开心；保留概括性的常见学习义，不把词限定为性唤起。"
+    },
+    "arouse": {
+      "meaning": "引起；唤醒",
+      "sources": [
+        {
+          "publisher": "Collins English Dictionary / COBUILD",
+          "url": "https://www.collinsdictionary.com/dictionary/english/arouse",
+          "sense": "引起反应、态度或感情；另一动词义为使人从睡眠中醒来。"
+        }
+      ],
+      "scope": "选取引起与唤醒两项，不列出全部具体情绪或专门搭配。"
+    },
+    "paradox": {
+      "meaning": "悖论；看似矛盾的事",
+      "sources": [
+        {
+          "publisher": "Cambridge Dictionary",
+          "url": "https://dictionary.cambridge.org/dictionary/english/paradox?topic=difficult-to-understand",
+          "sense": "情况或陈述包含相反的事实或特点，因此显得矛盾或难以理解；有时表面矛盾但仍可能成立。"
+        }
+      ],
+      "scope": "使用看似矛盾以避免把所有悖论简化为事实上的逻辑错误。"
+    },
+    "paradoxical": {
+      "meaning": "看似矛盾的",
+      "sources": [
+        {
+          "publisher": "Cambridge Dictionary",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/paradoxical?topic=logic-and-reason",
+          "sense": "因具有相反的事实或特点而显得矛盾、难以理解。"
+        }
+      ],
+      "scope": "形容词短义。"
+    },
+    "cope": {
+      "meaning": "应对；处理（困难）",
+      "sources": [
+        {
+          "publisher": "Cambridge Essential American Dictionary",
+          "url": "https://dictionary.cambridge.org/us/dictionary/essential-american-english/cope?q=coping",
+          "sense": "在困难处境中设法处理事情；中文翻译栏目包括应付、处理。"
+        }
+      ],
+      "scope": "选常用动词义；未显示法衣等名词义。"
+    },
+    "coping": {
+      "meaning": "应对；处理（困难）",
+      "sources": [
+        {
+          "publisher": "Cambridge Essential American Dictionary",
+          "url": "https://dictionary.cambridge.org/us/dictionary/essential-american-english/cope?q=coping",
+          "sense": "页面明确将coping列为cope的现在分词，cope的常用动词义是应对困难处境。"
+        }
+      ],
+      "scope": "这里取cope的-ing形式及常见应对义；建筑学压顶义存在但不作为阅读学习的默认短义。"
+    },
+    "collectively": {
+      "meaning": "共同地；集体地",
+      "sources": [
+        {
+          "publisher": "Cambridge Dictionary / Cambridge Business English Dictionary",
+          "url": "https://dictionary.cambridge.org/dictionary/english/collectively",
+          "sense": "以一个群体的方式共同进行；商务词典同页也给出一起的含义。"
+        }
+      ],
+      "scope": "副词常用义，避免将原词库的集合一词直接当作自然中文释义。"
+    },
+    "unobtrusive": {
+      "meaning": "不引人注目的；不张扬的",
+      "sources": [
+        {
+          "publisher": "Cambridge Dictionary",
+          "url": "https://dictionary.cambridge.org/dictionary/english/unobtrusive",
+          "sense": "不容易被注意，与周围事物自然相融；中文翻译栏目包括不引人注目、不张扬。"
+        }
+      ],
+      "scope": "选一般形容词义，未把不显眼机械等同于谦虚性格。"
+    },
+    "scenario": {
+      "meaning": "情境；设想中的情况",
+      "sources": [
+        {
+          "publisher": "Cambridge Dictionary / Cambridge Business English Dictionary",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/scenario",
+          "sense": "可设想的事情、发展或可能出现的情况；词条另列戏剧或电影提纲义，并明确复数为 scenarios。"
+        }
+      ],
+      "scope": "默认阅读短义取情境与设想中的情况；不将所有用法限定为虚构、预先编排或正式文体。并非具体句子的语境消歧结果。"
+    },
+    "scenarios": {
+      "meaning": "情境；设想中的情况",
+      "sources": [
+        {
+          "publisher": "Cambridge Dictionary / Cambridge Business English Dictionary",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/scenario",
+          "sense": "可设想的事情、发展或可能出现的情况；词条另列戏剧或电影提纲义，并明确复数为 scenarios。"
+        }
+      ],
+      "scope": "scenario 的规则复数；默认短义与单数一致。"
+    }
+  }
+}

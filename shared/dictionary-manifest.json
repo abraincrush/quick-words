@@ -1,0 +1,18 @@
+{
+  "format_version": 1,
+  "archive": "dictionary.sqlite.gz",
+  "archive_bytes": 19277368,
+  "archive_sha256": "962d22b9d6e6c5203f6bd43a362901ad9799a3c7f4555e7f3c746b6e4728b8f1",
+  "output": "EnglishChinese.sqlite",
+  "output_bytes": 45129728,
+  "output_sha256": "63c00674191e9ed1144a7a0cde7ecc01b913d4637a3a6a7a21129e71656d7f73",
+  "entries": 769032,
+  "forms": 56903,
+  "license_file": "ECDICT-LICENSE.txt",
+  "source_repository": "https://github.com/skywind3000/ECDICT",
+  "source_commit": "39cfb9672c0906b63569e0453c2e6abfb9ab182a",
+  "source_csv_url": "https://raw.githubusercontent.com/skywind3000/ECDICT/39cfb9672c0906b63569e0453c2e6abfb9ab182a/ecdict.csv",
+  "source_csv_sha256": "d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc",
+  "license": "MIT",
+  "note": "Compressed, unmodified application dictionary. No personal vocabulary or API credentials. Rebuilt from pinned ECDICT CSV with full translation fields retained."
+}

@@ -1,0 +1,53 @@
+常用短义核对说明
+
+少量经词典原站核对的常用阅读短义；优先于ECDICT自动裁剪结果；原ECDICT数据库保持不变。
+未声称每个词只有此义，也未进行具体句子语境消歧或全语料频率排序。仅校订发现明显不合适默认义的词及直接相关词形。
+
+arousal：唤醒；兴奋状态
+这里的兴奋是生理或心理激活，不等于开心；保留概括性的常见学习义，不把词限定为性唤起。
+Collins COBUILD Advanced Learner’s Dictionary
+https://www.collinsdictionary.com/us/dictionary/english/arousal
+APA Dictionary of Psychology
+https://dictionary.apa.org/arousal
+
+arouse：引起；唤醒
+选取引起与唤醒两项，不列出全部具体情绪或专门搭配。
+Collins English Dictionary / COBUILD
+https://www.collinsdictionary.com/dictionary/english/arouse
+
+paradox：悖论；看似矛盾的事
+使用看似矛盾以避免把所有悖论简化为事实上的逻辑错误。
+Cambridge Dictionary
+https://dictionary.cambridge.org/dictionary/english/paradox?topic=difficult-to-understand
+
+paradoxical：看似矛盾的
+形容词短义。
+Cambridge Dictionary
+https://dictionary.cambridge.org/us/dictionary/english/paradoxical?topic=logic-and-reason
+
+cope：应对；处理（困难）
+选常用动词义；未显示法衣等名词义。
+Cambridge Essential American Dictionary
+https://dictionary.cambridge.org/us/dictionary/essential-american-english/cope?q=coping
+
+coping：应对；处理（困难）
+这里取cope的-ing形式及常见应对义；建筑学压顶义存在但不作为阅读学习的默认短义。
+Cambridge Essential American Dictionary
+https://dictionary.cambridge.org/us/dictionary/essential-american-english/cope?q=coping
+
+collectively：共同地；集体地
+副词常用义，避免将原词库的集合一词直接当作自然中文释义。
+Cambridge Dictionary / Cambridge Business English Dictionary
+https://dictionary.cambridge.org/dictionary/english/collectively
+
+unobtrusive：不引人注目的；不张扬的
+选一般形容词义，未把不显眼机械等同于谦虚性格。
+Cambridge Dictionary
+https://dictionary.cambridge.org/dictionary/english/unobtrusive
+
+scenario / scenarios：情境；设想中的情况
+取可设想的事情、发展或可能出现的情况这一阅读短义，scenarios 为复数；不将所有用法限定为虚构、预先编排或正式文体。
+Cambridge Dictionary / Cambridge Business English Dictionary
+https://dictionary.cambridge.org/us/dictionary/english/scenario
+
+核对日期：2026-11-29

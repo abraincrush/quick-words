@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "words": [
+    {
+      "id": "14E261FD-70CE-4A74-99A8-9DD832268A0C",
+      "text": "anchor",
+      "meaning": "使稳固；使固定",
+      "created": "2026-01-01T12:00:00Z",
+      "updated": "2026-01-01T12:00:00Z",
+      "ai": {
+        "explanation": {
+          "short_meaning": "使稳固；使固定",
+          "basic_meaning": "anchor\nn. 锚；提供稳定支持的人或事物。\nv. 抛锚；使固定、使稳固。",
+          "scene_reconstruction": "说话者用石头固定帐篷，避免帐篷移动。",
+          "sentence_translation": "我们用沉重的石头固定帐篷。",
+          "native_intuition": "把某物固定住，使它不容易漂移或移动。",
+          "why_this_word": "比一般的放置更强调稳固的结果。",
+          "usage_feel": "本句是普通的动作描述。",
+          "comparison": "secure 也可以表示固定住，anchor 更容易让人想到稳固的支点。",
+          "memory_hook": "可以这样记：像锚稳住船一样稳住帐篷。",
+          "example_en": "We anchored the tent with heavy stones.",
+          "example_zh": "我们用沉重的石头固定帐篷。",
+          "uncertainty": ""
+        },
+        "context": "The wind was getting stronger. We anchored the tent with heavy stones.",
+        "source": "Synthetic compatibility fixture",
+        "generatedAt": "2026-01-01T12:00:00Z",
+        "sentence": "We anchored the tent with heavy stones."
+      }
+    },
+    {
+      "id": "F439D41E-3CDD-4A25-8B56-1F4B2D950640",
+      "text": "plain",
+      "meaning": "普通的",
+      "created": "2026-01-01T12:01:00Z",
+      "updated": "2026-01-01T12:01:00Z"
+    }
+  ],
+  "draftWord": "unfinished",
+  "draftMeaning": "未完成的"
+}

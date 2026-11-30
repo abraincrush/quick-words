@@ -1,0 +1,12 @@
+离线英汉词库来源
+
+ECDICT / skywind3000
+https://github.com/skywind3000/ECDICT
+固定提交：39cfb9672c0906b63569e0453c2e6abfb9ab182a
+下载日期：2026-11-29
+来源文件：https://raw.githubusercontent.com/skywind3000/ECDICT/39cfb9672c0906b63569e0453c2e6abfb9ab182a/ecdict.csv
+
+本应用从完整 CSV 保留有中文释义的词条，并转换为本地 SQLite；原始中文释义完整保留，界面仅选取简短释义。保留短语；词形映射来自源词条的 exchange 字段。词库由社区整理，可能存在旧义、专门义或错误；简短释义不等于根据句子语境判断的唯一含义。
+
+许可证：MIT。完整版权与许可声明见 ECDICT-LICENSE.txt。
+查词完全在本地完成，不上传输入的单词或用户词本。

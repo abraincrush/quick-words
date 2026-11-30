@@ -1,0 +1,34 @@
+Quick Words Windows third-party components
+
+Tesseract .NET wrapper 5.2.0
+Copyright 2012-2020 Charles Weld. Apache-2.0.
+https://github.com/charlesw/tesseract
+License: TESSERACT-WRAPPER-LICENSE.txt
+
+Tesseract OCR 5.2 and English language data
+Apache-2.0. https://github.com/tesseract-ocr/tesseract
+Engine license: TESSERACT-ENGINE-LICENSE.txt
+Pinned model provenance and license: tessdata/SOURCE.json and tessdata/LICENSE
+
+Leptonica 1.82.0
+Copyright Dan Bloomberg and contributors. BSD-style license.
+https://github.com/DanBloomberg/leptonica
+License: LEPTONICA-LICENSE.txt
+
+.NET runtime and System.Reflection.Emit
+Copyright (c) .NET Foundation and Contributors. MIT.
+https://github.com/dotnet/runtime
+License: DOTNET-LICENSE.txt
+
+Microsoft.Data.Sqlite
+Copyright (c) .NET Foundation and Contributors. MIT.
+https://github.com/dotnet/efcore
+License: MICROSOFT-DATA-SQLITE-LICENSE.txt
+
+SQLitePCL.raw
+Copyright 2014-2026 SourceGear, LLC. Apache-2.0.
+https://github.com/ericsink/SQLitePCL.raw
+License: SQLITEPCLRAW-LICENSE.txt
+SQLite itself is public domain: https://sqlite.org/copyright.html
+
+ECDICT and shared dictionary: see ECDICT-LICENSE.txt and ECDICT-SOURCE.txt.

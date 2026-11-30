@@ -1,0 +1,110 @@
+name: Build desktop apps
+
+on:
+  push:
+    branches: [main, 'codex/**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  shared:
+    name: Shared contracts and public-source check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python scripts/check_public.py --tracked
+      - run: python scripts/prepare_resources.py
+      - run: python -m unittest discover -s tests -v
+
+  macos:
+    name: macOS universal
+    needs: shared
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python scripts/prepare_resources.py
+      - run: python macos/test.py
+      - run: python macos/build.py --arch universal --skip-tests
+      - name: Upload macOS application
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: QuickWords-macOS-universal
+          path: dist/macOS/QuickWords-macOS-universal.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  windows:
+    name: Windows x64
+    needs: shared
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - run: python scripts/prepare_resources.py
+      - name: Publish self-contained application
+        run: dotnet publish windows/QuickWords.csproj -c Release -r win-x64 --self-contained true -o dist/windows-win-x64
+      - name: Test published application in isolated storage
+        shell: pwsh
+        run: |
+          & .\dist\windows-win-x64\QuickWords.exe --self-test
+          if ($LASTEXITCODE -ne 0) { throw "Windows application self-test failed" }
+      - name: Package Windows application
+        shell: pwsh
+        run: Compress-Archive -Path dist/windows-win-x64/* -DestinationPath dist/QuickWords-Windows-x64.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: QuickWords-Windows-x64
+          path: dist/QuickWords-Windows-x64.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish tagged release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: QuickWords-*
+          path: release-assets
+          merge-multiple: true
+      - name: Publish both tested platform packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" release-assets/*.zip --clobber
+          else
+            gh release create "$RELEASE_TAG" release-assets/*.zip --verify-tag --title "Quick Words $RELEASE_TAG" --generate-notes
+          fi
