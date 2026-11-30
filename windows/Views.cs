@@ -166,6 +166,6 @@ internal static class SettingsWindow
             catch (Exception e) { Ui.Error(e); }
         }));
         actions.Children.Add(Ui.Button("移除此地址的密钥", () => { try { Credentials.Delete(new(endpoint.Text, model.Text)); secret.Clear(); Refresh(); } catch (Exception e) { Ui.Error(e); } }));
-        stack.Children.Add(actions); window.Content = stack; window.Show();
+        stack.Children.Add(actions); window.Content = new ScrollViewer { Content = stack, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }; window.Show();
     }
 }

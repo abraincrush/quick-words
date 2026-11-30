@@ -68,7 +68,7 @@ internal sealed class FloatWindow : Window, IDisposable
         stack.Children.Add(input); stack.Children.Add(meaning); Content = border;
         var contextMenu = new ContextMenu();
         void Menu(string label, Action action) { var item = new MenuItem { Header = label }; item.Click += (_, _) => action(); contextMenu.Items.Add(item); }
-        Menu("词本 · Ctrl+L", OpenNotebook); Menu("结合当前页面解释 · Ctrl+Enter", () => _ = Explain()); Menu("AI 设置…", () => SettingsWindow.Show(settings)); Menu("隐藏输入框", Hide); Menu("退出", Quit); border.ContextMenu = contextMenu;
+        Menu("词本 · Ctrl+L", OpenNotebook); Menu("结合当前页面解释 · Ctrl+Enter", () => _ = Explain()); Menu("AI 设置…", () => SettingsWindow.Show(settings)); Menu("隐藏输入框", Hide); Menu("退出", Quit); border.ContextMenu = contextMenu; input.ContextMenu = contextMenu;
         border.MouseLeftButtonDown += (_, e) => { if (e.OriginalSource == border) DragMove(); };
         draftTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) }; draftTimer.Tick += (_, _) => { draftTimer.Stop(); FlushDraft(); };
         input.TextChanged += (_, _) =>
