@@ -32,7 +32,7 @@ jobs:
   macos:
     name: macOS universal
     needs: shared
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -71,8 +71,13 @@ jobs:
       - name: Test published application in isolated storage
         shell: pwsh
         run: |
-          & .\dist\windows-win-x64\QuickWords.exe --self-test
-          if ($LASTEXITCODE -ne 0) { throw "Windows application self-test failed" }
+          $testExe = (Resolve-Path .\dist\windows-win-x64\QuickWords.exe).Path
+          $testStdout = Join-Path $env:RUNNER_TEMP "quick-words-selftest.stdout.log"
+          $testStderr = Join-Path $env:RUNNER_TEMP "quick-words-selftest.stderr.log"
+          $testProcess = Start-Process -FilePath $testExe -ArgumentList '--self-test' -Wait -PassThru -RedirectStandardOutput $testStdout -RedirectStandardError $testStderr
+          if (Test-Path $testStdout) { Get-Content $testStdout }
+          if (Test-Path $testStderr) { Get-Content $testStderr }
+          if ($testProcess.ExitCode -ne 0) { throw "Windows application self-test failed (exit $($testProcess.ExitCode))" }
       - name: Package Windows application
         shell: pwsh
         run: Compress-Archive -Path dist/windows-win-x64/* -DestinationPath dist/QuickWords-Windows-x64.zip

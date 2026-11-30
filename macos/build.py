@@ -52,8 +52,23 @@ def main():
     else:
         subprocess.run(["lipo", "-create", *map(str, binaries), "-output", str(executable)], check=True)
     for name in ["AI-prompt.txt", "EnglishChinese.sqlite", "CommonMeanings.json", "ECDICT-LICENSE.txt",
-                 "ECDICT-SOURCE.txt", "CommonMeanings-Sources.txt", "CommonMeanings-Sources.json", "AppIcon.icns"]:
+                 "ECDICT-SOURCE.txt", "dictionary-manifest.json", "CommonMeanings-Sources.txt",
+                 "CommonMeanings-Sources.json", "AppIcon.icns"]:
         shutil.copy2(shared / name, resources / name)
+    shutil.copy2(ROOT / "LICENSE", resources / "LICENSE.txt")
+    (resources / "THIRD-PARTY-NOTICES.txt").write_text(
+        "Quick Words macOS distribution notices\n\n"
+        "Quick Words application source: MIT License. See LICENSE.txt.\n\n"
+        "ECDICT / skywind3000: MIT License.\n"
+        "https://github.com/skywind3000/ECDICT\n"
+        "Complete copyright and license: ECDICT-LICENSE.txt.\n"
+        "Pinned source and conversion details: ECDICT-SOURCE.txt and dictionary-manifest.json.\n\n"
+        "Curated brief meanings and reference sources: CommonMeanings-Sources.txt and\n"
+        "CommonMeanings-Sources.json. The underlying ECDICT data retains its original license.\n\n"
+        "The application dynamically links SQLite and Apple system frameworks supplied\n"
+        "by macOS; their binaries are not copied into this app bundle.\n",
+        encoding="utf-8",
+    )
     info = {
         "CFBundleIdentifier": "app.quickwords.desktop", "CFBundleName": "随手记词",
         "CFBundleDisplayName": "随手记词", "CFBundleExecutable": "QuickWords",

@@ -19,6 +19,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
     <PackageReference Include="Tesseract" Version="5.2.0" />
+    <Content Include="../LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../shared/EnglishChinese.sqlite" Link="Resources/EnglishChinese.sqlite" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../shared/AI-prompt.txt" Link="Resources/AI-prompt.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../shared/CommonMeanings.json" Link="Resources/CommonMeanings.json" CopyToOutputDirectory="PreserveNewest" />

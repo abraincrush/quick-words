@@ -45,15 +45,21 @@ python3 macos/build.py --arch universal
 ```powershell
 python scripts/prepare_resources.py
 dotnet publish windows/QuickWords.csproj -c Release -r win-x64 --self-contained true -o dist/windows-win-x64
-& .\dist\windows-win-x64\QuickWords.exe --self-test
+$testProcess = Start-Process -FilePath .\dist\windows-win-x64\QuickWords.exe -ArgumentList '--self-test' -Wait -PassThru -RedirectStandardOutput selftest.stdout.log -RedirectStandardError selftest.stderr.log
+Get-Content selftest.stdout.log, selftest.stderr.log
+if ($testProcess.ExitCode -ne 0) { throw "Windows self-test failed" }
 Compress-Archive -Path dist/windows-win-x64/* -DestinationPath dist/QuickWords-Windows-x64.zip -Force
 ```
 
 自包含构建会打包所需的 .NET 运行时。发布时分发整个 ZIP，不能只复制其中的 EXE；本地 OCR 引擎、词库和提示词都是运行所需文件。未签名的 Windows 程序可能受到系统信誉检查；正式分发可使用自己的代码签名证书，不能把证书私钥放进仓库。
 
+自检使用 `Start-Process -Wait -PassThru` 等待 GUI 程序退出，并读取该进程的 `ExitCode`；不要用异步启动后的 `$LASTEXITCODE` 判断自检结果。两份日志只包含合成数据的测试结果。
+
 ## GitHub 自动构建
 
 `.github/workflows/build.yml` 会在 `main`、`codex/**` 分支更新、拉取请求和手动运行时检查公共文件、共享契约，分别在 macOS 和 Windows 环境构建并上传 ZIP。普通提交只产生 Actions 构建产物，不自动发布 Release。Windows 英文 OCR 模型已包含在仓库中，来源提交及 SHA-256 存在 `windows/Resources/tessdata/SOURCE.json`，共享测试会检查其完整性；构建和运行都无需另行下载该模型。Windows 自检还会生成一张测试图片，实际调用所打包的原生 OCR 引擎与语言模型识别，避免只检查文件存在而遗漏运行库问题。
+
+macOS 构建使用 GitHub 当前提供的 `macos-15`（Apple Silicon）运行器，应用部署目标仍为 macOS 14，输出同时包含 arm64 与 x86_64。运行器标签需按 [GitHub 官方可用镜像列表](https://github.com/actions/runner-images#available-images)维护；不要把应用最低支持版本直接当作可用的云端运行器标签。
 
 确认版本号、变更记录和两个平台的运行结果后，再创建版本标签。例如：
 
